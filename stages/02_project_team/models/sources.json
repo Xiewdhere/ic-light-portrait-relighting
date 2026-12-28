@@ -1,0 +1,32 @@
+{
+  "inference": {
+    "BiRefNet-portrait": [
+      "ZhengPeng7/BiRefNet-portrait",
+      "b6561965a70070d9143fd9e558f6ca3c481510db"
+    ],
+    "Depth-Anything-V2-Base-hf": [
+      "depth-anything/Depth-Anything-V2-Base-hf",
+      "b1958afc87fb45a9e3746cb387596094de553ed8"
+    ],
+    "DSINE": [
+      "camenduru/DSINE",
+      "eb7c7991e19351cef4ead99811fc1117595b6bff"
+    ],
+    "realistic-vision-v51": [
+      "stablediffusionapi/realistic-vision-v51",
+      "19e3643d7d963c156d01537188ec08f0b79a514a"
+    ],
+    "ic-light": [
+      "lllyasviel/ic-light",
+      "9cad1878695f546a7fb9eaca14e2a89131ba5ffe"
+    ],
+    "buffalo_l": [
+      "WePrompt/buffalo_l",
+      "80747e184439399f60092a4289b9dd8cdfa69d0c"
+    ]
+  },
+  "dsine_code": "https://raw.githubusercontent.com/hugoycj/DSINE-hub/a6b7d253d515f57404002da58f0c61e90d0387a3/",
+  "direct": {
+    "weights/mp_selfie_multiclass_v1/selfie.tflite": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite"
+  }
+}

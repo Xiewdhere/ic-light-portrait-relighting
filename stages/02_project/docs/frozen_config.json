@@ -1,0 +1,37 @@
+{
+  "release_id": "DIP26-Q2-v1.0",
+  "status": "frozen",
+  "date": "2026-12-17",
+  "timezone": "Asia/Shanghai",
+  "title": "基于几何先验与多尺度保真融合的单幅肖像重光照",
+  "scope": "课程内部定版；非 Git 标签、非安装包。以本版本的自然档原始输出为准。",
+  "algorithm": {
+    "entry": "DELIGHT=0.60 bash src/stage11.sh custom <new_destination> --portrait <portrait> --strength 1.0 <lighting>",
+    "main_file": "highlight/natural.png",
+    "batch_main_file": "outputs/stage11_skin/<group>/<case>/natural.png",
+    "options_exclusive": ["--photo", "--hdr", "--sh"],
+    "target": "二阶实球谐；线性 RGB 每通道 9 项，x 画面右，y 上，z 朝镜头。--background 是显示背景；--yaw 只用于 HDR，默认 0°。",
+    "long_side_px": 768,
+    "new_portrait_seed": 20260,
+    "color": "线性 RGB 计算，8 位 sRGB PNG 输出",
+    "components": ["BiRefNet-portrait 软抠图与边缘去污染", "MediaPipe 人体分区", "DSINE 法线与 Depth Anything V2 Base 相对深度", "屏蔽泊松融合的 2.5D 高度场", "S6 分材质去光和残影精修", "球谐引导的 IC-Light FC，商图像低频残差", "多尺度面部保护", "S9 v2 间隙判定的单向可见性", "S7 方向增强", "S9 曝光补偿", "S10 自适应残留校正", "S11 双粗糙度 GGX 新增反光"],
+    "ic_light": {"mode":"fc", "backbone":"Realistic Vision V5.1", "steps_argument":20, "cfg":2.0, "sizes":[512,768], "denoise":[0.52,0.22], "dtype":"float32"},
+    "visibility": {"revision":"stage9_adaptive_v2", "rays":20, "steps":56, "cone_degrees":[2.5,7.0], "skip_if":"dz < 0.08 or k < 0.045", "precision":"S9 使用浮点；S11 在 PPM 回归中使用核验的浮点缓存，其余主组与通用单图入口使用可见性 PNG。"},
+    "direction_strength":1.0,
+    "adaptive_exposure":true,
+    "residual_delight":0.60,
+    "specular":"natural",
+    "specular_scale":1.0,
+    "alternatives_not_main":["S10 1.00", "S11 off 与 strong 2.2", "noIC", "oldCast", "M1–M5 与 S6/S7 历史版本"],
+    "cache_policy":"使用新输出目录；不改算法和既有缓存。实现仍会生成中间基线，正式文件只取 natural.png。"
+  },
+  "evaluation": {
+    "POLAR": {"purpose":"有配对实拍的开发验证", "ids":["030","031","033"], "view":"C13", "lights":{"L":["000083",-36],"R":["000088",36]}, "elevation":0,"key_rgb":[1.08,1.05,1.00],"ambient_rgb":[0.02,0.02,0.02],"background_srgb":24,"native_eval":[750,750],"resize":"bilinear once", "cases":6,"primary":["raw_fg_psnr","lr_error_ev","arc_fixed"], "supporting":["aligned_fg_psnr","hist_psnr","hist_ssim","hist_lpips","raw_face_luma_ratio","bright_iou","gt_bright_mae"], "ablation_rows":14,"ablation_case_records":84},
+    "PPM": {"purpose":"固定回归集；仅抠图有标注，换光没有实拍答案", "source_list":"tables/ppm_keep.txt", "photos":26, "renders":52, "light_tags":{"blocky":"blocky_photo_studio_2k.exr，yaw=0，画面右侧主光","polar":"阶段一常规球谐 left36_irradiance_sh，画面左侧，灰底185；不属于实拍六组"},"primary":["arc_ind","detected","hits","clear"],"clear_EV":0.10,"alpha_threshold":0.5,"boundary_kernel":11},
+    "other_checks": {"body":6,"cheek":2,"note":"B04/B06 各三种灯，WM225 左右上光仅内部回归；不纳入 POLAR 或 PPM 均值。"},
+    "lr_definition":"D = log2((mean(Y_left)+0.005)/(mean(Y_right)+0.005)); positive means image left is brighter. POLAR: mean(abs(D_pred-D_GT)); PPM: sign*D > 0 and sign*D > 0.10 separately.",
+    "aggregation":"每种方法逐张算、组内等权平均，差值使用未四舍五入值；只在展示时舍入。指标缺失不补值，列明检测数。",
+    "limitations":["普通背景估光默认前向照明，逆光时前后和左右可能反转", "原始过曝丢失的皮肤纹理无法真实恢复", "单视角相对高度场及单主光不能完整表达多层几何和多光源", "非独立盲测；不能从 3 人 6 组或 26 人像 52 组宣称总体显著性"]
+  },
+  "presentation": {"opening":["FFHQ_00768","FFHQ_00143"],"sides":["FFHQ_00768","FFHQ_00581"],"inputs":["FFHQ_00143","B06"],"identity_texture":"FFHQ_00581", "geometry":["FFHQ_00768","B04","B06"],"specular":["POLAR_033_R","FFHQ_00143"],"white_shirt":"B04", "failure_and_stress":["PPM_029","PPM_068","PPM_069"], "CFD_internal_only":["CFD_BM_022_NT","CFD_WM_225_NT"],"rule":"展示集与统计集严格分开；CFD 未核实外部展示授权前不嵌入交付选图。"}
+}

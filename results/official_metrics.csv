@@ -1,0 +1,19 @@
+version,dataset,field,metric,value,display,unit,source,definition
+DIP26-Q2-v1.0,POLAR 3人6组,raw_fg_psnr,原始前景 PSNR,17.068568912927674,17.07,dB,tables/POLAR_6.csv,主指标；不按答案调曝光；前景内部
+DIP26-Q2-v1.0,POLAR 3人6组,lr_error_ev,左右脸明暗差绝对误差,0.7027003994278868,0.703,EV,tables/POLAR_6.csv,主指标；先逐组取预测和实拍之差的绝对值
+DIP26-Q2-v1.0,POLAR 3人6组,arc_fixed,固定对齐身份相似度,0.8655216666666666,0.8655,,tables/POLAR_6.csv,主指标；相对于输入，固定输入关键点
+DIP26-Q2-v1.0,POLAR 3人6组,aligned_fg_psnr,对齐前景 PSNR,19.55899268788816,19.56,dB,tables/POLAR_6.csv,诊断；同一前景，按实拍拟合增益
+DIP26-Q2-v1.0,POLAR 3人6组,hist_psnr,历史口径 PSNR,22.47530405675012,22.48,dB,tables/POLAR_6.csv,对齐后软掩膜整画布，不能当原始前景
+DIP26-Q2-v1.0,POLAR 3人6组,hist_ssim,历史口径 SSIM,0.7597193618615469,0.7597,,tables/POLAR_6.csv,对齐后软掩膜整画布
+DIP26-Q2-v1.0,POLAR 3人6组,hist_lpips,历史口径 LPIPS,0.21404448648293814,0.2140,,tables/POLAR_6.csv,对齐后软掩膜整画布
+DIP26-Q2-v1.0,POLAR 3人6组,raw_face_luma_ratio,人脸线性亮度比,1.4615994493166606,1.462,倍,tables/POLAR_6.csv,预测除以实拍，理想值 1
+DIP26-Q2-v1.0,POLAR 3人6组,bright_iou,最亮 5% 区域 IoU,0.19111801893539387,0.1911,,tables/POLAR_6.csv,辅助；不是镜面分量真值
+DIP26-Q2-v1.0,POLAR 3人6组,gt_bright_mae,实拍亮区绝对误差,0.24116713802019754,0.2412,,tables/POLAR_6.csv,线性亮度，未对齐，实拍脸区最亮 5%
+DIP26-Q2-v1.0,PPM 26张52组,arc_ind,重新检测身份相似度,0.9196009615384615,0.9196,,tables/PPM_52.csv,主指标；预测重新检测关键点
+DIP26-Q2-v1.0,PPM 26张52组,arc_fixed,固定对齐身份相似度,0.9260840384615384,0.9261,,tables/PPM_52.csv,辅助；与输入使用相同关键点
+DIP26-Q2-v1.0,PPM 26张52组,detected,人脸检测成功,52,52,组 / 52,tables/PPM_52.csv,有独立检测分数
+DIP26-Q2-v1.0,PPM 26张52组,hits,亮侧符号相符,52,52,组 / 52,tables/PPM_52.csv,带方向亮差大于 0
+DIP26-Q2-v1.0,PPM 26张52组,clear,方向相符且差值超过 0.10 EV,51,51,组 / 52,tables/PPM_52.csv,严格大于；不是精度
+DIP26-Q2-v1.0,PPM 26张抠图,iou,抠图 IoU,0.992469233539947,0.99247,,tables/matte.csv,原图一张一票，不按目标灯重复计数
+DIP26-Q2-v1.0,PPM 26张抠图,soft_mae,透明度 MAE,0.004311618634615384,0.00431,,tables/matte.csv,原图一张一票，不按目标灯重复计数
+DIP26-Q2-v1.0,PPM 26张抠图,boundary_mae,边缘带 MAE,0.0653396526923077,0.06534,,tables/matte.csv,原图一张一票，不按目标灯重复计数
